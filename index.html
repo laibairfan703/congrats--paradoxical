@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Paradoxical 4K | Mobile Ready</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Dancing+Script:wght@700&display=swap');
+
+        :root {
+            --neon: #0ff;
+            --purple: #bc13fe;
+            --red: #ff003c;
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            background: #000;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Responsive Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(188, 19, 254, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(188, 19, 254, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            perspective: 500px;
+            transform: rotateX(60deg);
+            z-index: -1;
+            animation: moveGrid 2s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 30px; }
+        }
+
+        /* Intro Screen */
+        #intro {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            width: 90%;
+        }
+
+        .glitch {
+            font-size: 3.5rem; /* Smaller for mobile */
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 var(--red), -0.025em -0.05em 0 var(--purple), 0.025em 0.05em 0 var(--neon);
+            animation: glitch 500ms infinite;
+        }
+
+        /* Adjusted Balloon for Touch */
+        .balloon-container {
+            margin-top: 30px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .balloon {
+            width: 90px; height: 110px;
+            background: radial-gradient(circle at 35% 35%, #ff5f5f 0%, #ff0000 50%, #660000 100%);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.5), 0 0 20px rgba(255,0,0,0.3);
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .string {
+            width: 2px; height: 60px;
+            background: linear-gradient(to bottom, #fff, transparent);
+        }
+
+        /* Message Display - Responsive Box */
+        #msg-reveal {
+            display: none;
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid var(--purple);
+            padding: 25px;
+            border-radius: 0 30px 0 30px;
+            text-align: center;
+            box-shadow: 0 0 30px var(--purple);
+            width: 85%;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        .msg-content h2 { color: var(--neon); font-size: 1.2rem; letter-spacing: 2px; }
+        .msg-content p { font-size: 1rem; line-height: 1.4; color: #fff; margin: 10px 0; }
+        .signature { font-family: 'Dancing Script', cursive; color: var(--purple); font-size: 1.5rem; }
+
+        .btn-start {
+            margin-top: 20px;
+            background: var(--neon);
+            color: #000;
+            padding: 12px 30px;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 900;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Final Stage */
+        #finale {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 100;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .rainbow-text {
+            font-size: 2.2rem; /* Adjusted for mobile portrait */
+            animation: colorShift 2s linear infinite;
+        }
+
+        /* Keyframes */
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg) translateY(0); }
+            50% { transform: rotate(3deg) translateY(-15px); }
+        }
+
+        @keyframes colorShift {
+            0% { color: #ff0000; text-shadow: 0 0 15px #ff0000; }
+            33% { color: #00ff00; text-shadow: 0 0 15px #00ff00; }
+            66% { color: #0000ff; text-shadow: 0 0 15px #0000ff; }
+            100% { color: #ff0000; text-shadow: 0 0 15px #ff0000; }
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* Media Query for very small phones */
+        @media (max-width: 360px) {
+            .glitch { font-size: 2.5rem; }
+            .rainbow-text { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <div id="intro">
+        <h1 class="glitch">HELLO</h1>
+        <div class="balloon-container" onclick="popIt()">
+            <div class="balloon"></div>
+            <div class="string"></div>
+            <p style="color:var(--neon); margin-top: 10px; font-size: 0.8rem;">TAP TO POP</p>
+        </div>
+    </div>
+
+    <div id="msg-reveal">
+        <div class="msg-content">
+            <h2>4K MILESTONE</h2>
+            <p>🎉 Congratulations <strong>Paradoxical</strong>!</p>
+            <p>Your WhatsApp Channel <br><span style="color:var(--purple); font-weight: bold;">VU Tool Kit</span><br> hit <strong>4,000</strong> Followers! 🚀</p>
+            <p style="font-size: 0.8rem; border-left: 2px solid var(--neon); padding-left: 8px; text-align: left;">Keep building. Keep growing. Keep breaking limits.</p>
+            <span class="signature">— From your laibay 💜</span>
+        </div>
+        <button class="btn-start" onclick="celebrate()">START PARTY</button>
+    </div>
+
+    <div id="finale">
+        <h1 class="rainbow-text">CONGRATULATIONS<br>PARADOXICAL! 🎉</h1>
+    </div>
+
+    <script>
+        function popIt() {
+            document.getElementById('intro').style.display = 'none';
+            const msg = document.getElementById('msg-reveal');
+            msg.style.display = 'block';
+            // Trigger a small haptic vibration if supported
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+
+        function celebrate() {
+            document.getElementById('msg-reveal').style.display = 'none';
+            
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+
+            (function shot() {
+                // Mobile friendly confetti (smaller count for performance)
+                confetti({
+                    particleCount: 5,
+                    spread: 70,
+                    origin: { y: 0.7, x: Math.random() },
+                    colors: ['#0ff', '#bc13fe', '#ff003c']
+                });
+
+                if (Date.now() < animationEnd) {
+                    requestAnimationFrame(shot);
+                } else {
+                    document.getElementById('finale').style.display = 'flex';
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
